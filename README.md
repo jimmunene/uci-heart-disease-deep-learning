@@ -25,29 +25,29 @@ The model is a feedforward multilayer perceptron with an input layer sized to th
 
 [results/model_summary.txt](results/model_summary.txt):
 
-The model achieved a test loss of **0.2959**, with **0.8696** accuracy, **0.8571** precision, **0.8571** recall, and an **0.8571** F1-score.
+The model achieved a test loss of **0.2897**, with **0.8478** accuracy, **0.7917** precision, **0.9048** recall, and an **0.8444** F1-score.
 
 Confusion matrix from test set:
 
 | True \ Predicted | No Disease | Disease |
 |---|---:|---:|
-| No Disease | 22 | 3 |
-| Disease | 3 | 18 |
+| No Disease | 20 | 5 |
+| Disease | 2 | 19 |
 
 
 ## 5) Interpretation of results
 
 ### Metric interpretation
 
-Accuracy of 0.8696 means 86.96% of all test samples were classified correctly. Precision of 0.8571 means that when the model predicts disease, it is correct 85.71% of the time. Recall of 0.8571 means the model identifies 85.71% of true disease cases, and the F1-score of 0.8571 gives a balanced summary of precision and recall. In medical screening contexts, recall is often emphasized because false negatives can be costly, so these results are strong but still leave room for reducing missed disease cases.
+Accuracy of 0.8478 means 84.78% of all test samples were classified correctly. Precision of 0.7917 means that when the model predicts disease, it is correct 79.17% of the time. Recall of 0.9048 means the model identifies 90.48% of true disease cases, and the F1-score of 0.8444 summarizes the precision-recall tradeoff. In medical screening contexts, recall is often emphasized because false negatives can be costly, and this run shows strong case detection with room to improve precision.
 
 ### Error profile from confusion matrix
 
-From `[[22, 3], [3, 18]]`, the model produced 22 true negatives and 18 true positives, with 3 false positives and 3 false negatives. This means 3 non-disease patients were incorrectly flagged as disease, and 3 disease patients were missed, which is generally the more clinically critical error type. Specificity is $22/25 = 0.88$, indicating good rejection of non-disease cases.
+From `[[20, 5], [2, 19]]`, the model produced 20 true negatives and 19 true positives, with 5 false positives and 2 false negatives. This means 5 non-disease patients were incorrectly flagged as disease, while only 2 disease patients were missed, which is generally the more clinically critical error type. Specificity is $20/25 = 0.80$, indicating acceptable rejection of non-disease cases while favoring higher disease recall.
 
 ### Performance Reasonability
 
-These results are reasonable for a first deep-learning baseline because the dataset is relatively small and can be noisy. The architecture is intentionally compact and regularized, and early stopping helps reduce overfitting. Overall, the model maintains a balanced precision-recall profile instead of strongly favoring one metric at the expense of the other.
+These results are reasonable for a first deep-learning baseline because the dataset is relatively small and can be noisy. The architecture is intentionally compact and regularized, and early stopping helps reduce overfitting. Overall, this run leans toward higher recall at the cost of precision, which can be desirable in screening-oriented settings.
 
 
 ## 6) Visual outputs
