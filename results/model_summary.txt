@@ -1,0 +1,21 @@
+Heart Disease Deep Learning TensorFlow with Keras
+Input dimension: 28
+Test Loss: 0.2959
+Accuracy: 0.8696
+Precision: 0.8571
+Recall: 0.8571
+F1-score: 0.8571
+
+Confusion Matrix:
+[[22  3]
+ [ 3 18]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+  No Disease       0.88      0.88      0.88        25
+     Disease       0.86      0.86      0.86        21
+
+    accuracy                           0.87        46
+   macro avg       0.87      0.87      0.87        46
+weighted avg       0.87      0.87      0.87        46
